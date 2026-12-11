@@ -25,6 +25,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a45312591-hash.github.io/picknote-tools/salary-calc/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://a45312591-hash.github.io/picknote-tools/jeonse-vs-wolse/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://a45312591-hash.github.io/picknote-tools/severance-unemployment/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://a45312591-hash.github.io/picknote-tools/privacy.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>

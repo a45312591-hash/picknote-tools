@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "12월 놓친 돈 · 연말정산 마감 체크 알리미",
+  "short_name": "픽노트 마감 체크",
+  "version": "1.0.0",
+  "description": "12월~1월에 놓치면 돈이 사라지는 마감(연말정산 미리보기·카드포인트·건강검진·고향사랑기부·국가장학금)을 D-day로 보여 줍니다. 계산기·지원금 판별기 바로가기 포함.",
+  "default_locale": "ko",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "12월 놓친 돈 마감 체크",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["clipboardWrite"],
+  "homepage_url": "https://a45312591-hash.github.io/picknote-tools/picknote-deadline-extension/"
+}

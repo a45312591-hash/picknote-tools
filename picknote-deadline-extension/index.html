@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EC">
+<title>12월 놓친 돈 · 연말정산 마감 체크 알리미 (크롬 확장) | 오늘의 픽노트</title>
+<meta name="description" content="12월~1월에 놓치면 돈이 사라지는 마감을 D-day로 보여 주는 크롬 확장 프로그램. 홈택스 연말정산 미리보기, 카드포인트, 건강검진, 고향사랑기부금, 국가장학금 신청까지 한 화면에. Manifest V3, 권한 최소화.">
+<link rel="canonical" href="https://a45312591-hash.github.io/picknote-tools/picknote-deadline-extension/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 픽노트 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://a45312591-hash.github.io/picknote-tools/picknote-deadline-extension/">
+<meta property="og:title" content="12월 놓친 돈 · 연말정산 마감 체크 알리미 (크롬 확장)">
+<meta property="og:description" content="놓치면 사라지는 12월 마감을 D-day로. 설치 1분, 권한은 클립보드 하나뿐입니다.">
+<meta property="og:image" content="https://a45312591-hash.github.io/picknote-tools/picknote-deadline-extension/icon128.png">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<style>
+  :root{--bg:#F7F4EC;--card:#FFFDF8;--ink:#1A1710;--soft:#6D6558;--line:#E5DFD1;--brand:#0B3B7A;--brand-soft:#E7EEFA;--amber:#A85B00;--amber-soft:#FBEED6;--green:#0B7A45}
+  @media (prefers-color-scheme:dark){:root{--bg:#0E1319;--card:#141C24;--ink:#E9EFF5;--soft:#94A2B2;--line:#24313D;--brand:#8FB0FF;--brand-soft:#16223C;--amber:#F0B24A;--amber-soft:#2A1F0C;--green:#5FD6A4}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;line-height:1.6;letter-spacing:-.01em}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+  .eyebrow{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:5px 9px;border-radius:7px;margin-bottom:10px}
+  h1{font-size:clamp(23px,6.8vw,30px);line-height:1.25;margin:0 0 8px;letter-spacing:-.04em}
+  .lede{margin:0;font-size:13.5px;color:var(--soft)}
+  .card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
+  h2{font-size:14.5px;margin:22px 0 9px;letter-spacing:-.02em}
+  .btn{display:block;text-align:center;text-decoration:none;background:var(--brand);color:#fff;font-weight:800;font-size:14px;padding:14px;border-radius:12px;margin-top:12px}
+  .btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:12.5px;padding:11px}
+  ol.steps{margin:0;padding-left:20px;font-size:12.8px;line-height:1.8}
+  ol.steps b{color:var(--brand)}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11.5px;color:var(--soft)}
+  .shot b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+  ul.plain{list-style:none;margin:0;padding:0;font-size:12.5px}
+  ul.plain li{padding:7px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+  ul.plain li:first-child{border-top:0}
+  ul.plain span{color:var(--soft);font-size:11.5px;text-align:right}
+  .note{font-size:11px;color:var(--soft);line-height:1.6;margin-top:12px}
+  footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--soft)}
+  footer a{color:var(--brand);font-weight:800;text-decoration:none}
+  .toolnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">Chrome Extension · Manifest V3</span>
+  <h1>12월 놓친 돈<br>연말정산 마감 체크 알리미</h1>
+  <p class="lede">툴바 아이콘을 누르면, 놓치면 돈이 사라지는 마감이 D-day 순서로 뜹니다. 설치 1분 · 권한은 클립보드 하나뿐.</p>
+
+  <a class="btn" href="picknote-deadline-extension.zip" download>확장 프로그램 내려받기 (.zip)</a>
+  <a class="btn sub" href="https://github.com/a45312591-hash/picknote-tools/tree/main/picknote-deadline-extension" target="_blank" rel="noopener">소스 코드 보기 (GitHub)</a>
+
+  <h2>설치 방법 — 압축 해제 후 3단계</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>위 버튼으로 <b>.zip</b>을 받아 압축을 풉니다.</li>
+      <li>크롬 주소창에 <b>chrome://extensions</b> 입력 → 오른쪽 위 <b>개발자 모드</b> 켜기.</li>
+      <li><b>압축해제된 확장 프로그램을 로드</b> → 압축을 푼 폴더(manifest.json이 있는 폴더)를 선택.</li>
+    </ol>
+    <p class="note">툴바에 아이콘이 생기면 끝입니다. 아이콘을 눌러 마감 목록을 확인하세요. 업데이트는 폴더를 새 zip으로 바꾼 뒤 확장 프로그램 페이지에서 새로고침하면 됩니다.</p>
+  </div>
+
+  <h2>무엇을 보여 주나</h2>
+  <div class="card">
+    <ul class="plain">
+      <li>홈택스 연말정산 미리보기 <span>12/18</span></li>
+      <li>카드포인트 회원제 종료·현금화 <span>12/21 18시</span></li>
+      <li>2016년 적립 항공 마일리지 소멸 <span>12/31</span></li>
+      <li>국가건강검진·스케일링 <span>12/31</span></li>
+      <li>고향사랑기부금 10만원 · 연금저축 900만원 <span>12/31</span></li>
+      <li>종로구 응시료 지원 · 시차시간 교통비 60% <span>12/31</span></li>
+      <li>국가장학금 1차 신청 <span>2027.1.7 18시</span></li>
+    </ul>
+    <p class="note">각 항목에서 공식 사이트로 바로 갈 수 있고, 필터(연말정산·숨은 돈·지원금)로 골라 볼 수 있습니다. 하단의 <b>오늘 할 일 복사</b>로 상위 6개를 문자·메모에 붙여 넣을 수 있습니다.</p>
+  </div>
+
+  <h2>만든 방식</h2>
+  <div class="card">
+    <div class="shots">
+      <div class="shot"><b>권한 최소화</b>호스트 권한 없음. clipboardWrite 하나만 요청합니다.</div>
+      <div class="shot"><b>외부 전송 없음</b>서버·분석·추적 없이 파일만으로 동작합니다.</div>
+      <div class="shot"><b>D-day 자동 계산</b>오늘 날짜 기준으로 남은 날을 다시 계산합니다.</div>
+      <div class="shot"><b>웹스토어 제출 가능</b>manifest v3 · 팝업 1장 · 아이콘 3종 포함.</div>
+    </div>
+  </div>
+
+  <h2>같이 쓰면 좋은 도구</h2>
+  <div class="card">
+    <ul class="plain">
+      <li><a href="https://a45312591-hash.github.io/picknote-tools/december-money-calc/">연말정산 카드 황금비율 계산기</a> <span>체크카드로 얼마 더?</span></li>
+      <li><a href="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/">청년 지원금·숨은 돈 30초 판별기</a> <span>받을 수 있는 돈</span></li>
+      <li><a href="https://blog.naver.com/rhksdns10" target="_blank" rel="noopener">오늘의 픽노트 블로그</a> <span>근거·계산 과정</span></li>
+    </ul>
+  </div>
+
+  <footer>
+    <p><b>기준</b> 2026-12-11 · 국세청·금융위원회·국민건강보험공단·여신금융협회·국토교통부 대광위·한국장학재단 공고. 날짜와 금액은 바뀔 수 있으니 신청 전 공식 페이지에서 다시 확인하세요.</p>
+    <p>만든 곳 <a href="https://blog.naver.com/rhksdns10" target="_blank" rel="noopener">오늘의 픽노트</a> · 숫자와 기준으로만 정리합니다.</p>
+    <nav class="toolnav" aria-label="도구 모음">
+      <a href="https://a45312591-hash.github.io/picknote-tools/">도구 모음</a>
+      <a href="https://a45312591-hash.github.io/picknote-tools/december-money-calc/">연말정산 계산기</a>
+      <a href="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/">청년 지원금 판별기</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

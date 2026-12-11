@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F9">
+<title>2026 청년 지원금·숨은 돈 30초 판별기 | 나이·지역·소득으로 바로 확인</title>
+<meta name="description" content="나이·사는 곳·소득·학생 여부만 넣으면 청년월세, K-패스(모두의카드), 국가장학금, 청년미래적금, 자치구 응시료까지 받을 수 있는 지원금과 숨은 돈을 바로 판별합니다. 2026년 12월 공식 공고 기준, 설치·회원가입 없음.">
+<meta name="keywords" content="청년 지원금, 청년월세, K패스, 모두의카드, 국가장학금, 청년미래적금, 청년도약계좌, 종로구 응시료, 숨은 돈, 청년정책">
+<meta name="author" content="오늘의 픽노트">
+<link rel="canonical" href="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 픽노트 도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/">
+<meta property="og:title" content="2026 청년 지원금·숨은 돈 30초 판별기">
+<meta property="og:description" content="나이·지역·소득·학생 여부 4개만 넣으면 받을 수 있는 청년 지원금과 금액이 바로 나옵니다.">
+<meta property="og:image" content="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 청년 지원금 30초 판별기">
+<meta name="twitter:description" content="청년월세·K-패스·국가장학금·청년미래적금, 내가 받을 수 있는 것만 골라 드립니다.">
+<meta name="twitter:image" content="https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/og-image.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2026 청년 지원금·숨은 돈 30초 판별기",
+      "url": "https://a45312591-hash.github.io/picknote-tools/youth-benefit-finder/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "나이·지역·주거·소득·학생 여부로 청년월세, K-패스, 국가장학금, 청년미래적금, 자치구 응시료 등 청년 지원금 자격을 판별합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "오늘의 픽노트", "url": "https://blog.naver.com/rhksdns10" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "청년월세 지원은 얼마를 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "월 최대 20만원씩 최대 24개월, 총 480만원입니다. 만 19~34세 독립거주 무주택 청년이 대상이고 청년가구 소득이 기준 중위소득 60% 이하여야 합니다." } },
+        { "@type": "Question", "name": "청년도약계좌는 지금 가입할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "신규가입은 2025년 12월 31일 종료됐습니다. 후속 상품인 청년미래적금이 3년 만기·월 최대 50만원·정부기여금 6~12%로 운영되며, 3차 모집은 2027년 1분기 예정입니다." } },
+        { "@type": "Question", "name": "국가장학금은 소득구간별로 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 기준 기초·차상위는 등록금 전액, 1~3구간 연 600만원, 4~6구간 440만원, 7~8구간 360만원, 9구간 100만원입니다. 2027년 1학기부터 가~마 5구간으로 개편됩니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#F2F4F9; --card:#FFFFFF; --ink:#121A26; --soft:#5B6577; --line:#DDE2EC;
+    --brand:#2447C9; --brand-soft:#E8EDFC;
+    --ok:#0B7A4B; --ok-soft:#E2F3EA;
+    --warn:#9A5400; --warn-soft:#FCF0D9;
+    --soon:#7B3FE4; --soon-soft:#F0E9FE;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0B1017; --card:#121A24; --ink:#E9EFF6; --soft:#93A1B3; --line:#23303D;
+      --brand:#8AA6FF; --brand-soft:#16223C;
+      --ok:#5FD6A4; --ok-soft:#0F2A20;
+      --warn:#F3B75A; --warn-soft:#2B2110;
+      --soon:#C2A6FF; --soon-soft:#221735;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+  .hero{padding:8px 2px 14px}
+  .eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:5px 9px;border-radius:7px;margin:0 0 10px}
+  h1{font-size:clamp(24px,7.4vw,32px);line-height:1.24;margin:0;font-weight:800;letter-spacing:-.04em}
+  .lede{margin:9px 0 0;font-size:13.5px;color:var(--soft)}
+  .stamp{margin:8px 0 0;font-size:11px;color:var(--soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(18,26,38,.05),0 12px 30px -24px rgba(18,26,38,.5)}
+  .cap{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--soft);margin:0 0 10px;text-transform:uppercase}
+
+  .field{padding:12px 0;border-top:1px dashed var(--line)}
+  .field.first{border-top:0;padding-top:2px}
+  .fhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .fhead label{font-size:14px;font-weight:700}
+  .fhead .val{font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+  .fnote{font-size:11px;color:var(--soft);margin:7px 0 0;line-height:1.5}
+  select,input[type=number]{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);
+    color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;appearance:none;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 18px) 51%,calc(100% - 13px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  select:focus,input[type=number]:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .seg{display:flex;flex-wrap:wrap;gap:6px}
+  .seg button{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--soft);
+    font:inherit;font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+  .actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+  .btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:var(--card);font:inherit;font-size:13.5px;font-weight:800;padding:12px;border-radius:12px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--soft);border-color:var(--line)}
+  .btn:active{transform:scale(.99)}
+
+  .summary{margin-top:14px;background:linear-gradient(158deg,#1B2F7A,#101B45);color:#EDF1FB;border-radius:18px;padding:16px;position:relative;overflow:hidden}
+  .summary::after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .summary .k{font-size:10px;letter-spacing:.13em;font-weight:800;opacity:.72;margin:0 0 6px;text-transform:uppercase}
+  .summary h2{font-size:clamp(19px,5.4vw,23px);margin:0 0 5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;position:relative}
+  .summary p{margin:0;font-size:12px;opacity:.86;position:relative}
+  .summary .nums{display:flex;gap:18px;margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.16);position:relative}
+  .summary .nums div{font-size:11px;opacity:.75}
+  .summary .nums b{display:block;font-size:17px;font-weight:800;opacity:1;margin-top:1px}
+
+  h2.sec{display:flex;align-items:center;gap:9px;margin:22px 0 10px;font-size:14.5px;font-weight:800}
+  h2.sec .n{font-size:10px;letter-spacing:.1em;color:var(--brand);font-weight:400;font-family:ui-monospace,monospace}
+  h2.sec .rule{flex:1;height:1px;background:var(--line)}
+
+  .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px;box-shadow:0 1px 2px rgba(18,26,38,.04)}
+  .res--now{border-left:4px solid var(--ok)}
+  .res--soon{border-left:4px solid var(--soon)}
+  .res--check{border-left:4px solid var(--warn)}
+  .res-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .res-cat{font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:800;text-transform:uppercase}
+  .badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .badge.now{background:var(--ok-soft);color:var(--ok)}
+  .badge.soon{background:var(--soon-soft);color:var(--soon)}
+  .badge.check{background:var(--warn-soft);color:var(--warn)}
+  .res h3{margin:0 0 3px;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .res .amt{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+  .res .why{margin:0;font-size:12px;color:var(--soft);line-height:1.55}
+  .res .next{margin:8px 0 0;font-size:11.5px;color:var(--ink);background:var(--bg);border-radius:10px;padding:9px 10px;line-height:1.5}
+  .res .next b{color:var(--brand)}
+  .res .go{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(36,71,201,.3);padding-bottom:1px;word-break:break-all}
+  .res .src{display:block;margin-top:6px;font-size:10px;color:var(--soft)}
+
+  details.miss{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:4px}
+  details.miss summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--soft)}
+  details.miss ul{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+  details.miss li{font-size:11.5px;color:var(--soft);line-height:1.5;border-top:1px dashed var(--line);padding-top:7px}
+  details.miss li:first-child{border-top:0;padding-top:0}
+  details.miss b{color:var(--ink);font-weight:800}
+
+  .hidden-money{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:6px}
+  .hidden-money p{margin:0 0 8px;font-size:12px;color:var(--soft)}
+  .hidden-money ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75}
+  .hidden-money a{color:var(--brand);font-weight:700;text-decoration:none}
+
+  .faq{margin-top:20px}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px}
+  .qa dt{font-size:13px;font-weight:800;margin-bottom:5px}
+  .qa dd{margin:0;font-size:12px;color:var(--soft);line-height:1.6}
+  .qa cite{display:block;font-style:normal;font-size:10px;color:var(--soft);margin-top:6px;opacity:.85}
+
+  footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--soft);line-height:1.65}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--brand);font-weight:800;text-decoration:none}
+  footer .toolnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+  .prose{font-size:12.5px;color:var(--soft);line-height:1.7;margin:0 0 8px}
+  .prose b{color:var(--ink)}
+  table.spec{width:100%;border-collapse:collapse;font-size:11.5px;margin:8px 0 0}
+  table.spec th,table.spec td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+  table.spec th{font-size:10px;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+
+  /* 수익화 슬롯 (기본 OFF) */
+  .ad-slot{margin:16px 0;text-align:center}
+  .ad-slot .ad-label{font-size:9.5px;letter-spacing:.12em;color:var(--soft);margin:4px 0 0;text-transform:uppercase}
+  .ad-slot ins{display:block;min-height:90px;background:rgba(91,101,119,.06);border:1px dashed var(--line);border-radius:12px}
+  .cp-slot{margin:16px 0;padding:14px 15px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .cp-slot .cp-kicker{font-size:9.5px;letter-spacing:.12em;color:var(--soft);margin:0 0 6px;text-transform:uppercase}
+  .cp-slot .cp-title{font-size:13.5px;font-weight:800;margin:0 0 8px}
+  .cp-slot ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+  .cp-slot li a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:700;padding:9px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+  .cp-slot .cp-disclosure{font-size:10px;color:var(--soft);margin:0;line-height:1.5}
+
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--ink);color:var(--card);font-size:11.5px;font-weight:800;padding:9px 15px;border-radius:99px;transition:.2s;z-index:60;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">청년 지원금 · 30초</span>
+    <h1>2026 청년 지원금·숨은 돈<br>30초 판별기</h1>
+    <p class="lede">나이·사는 곳·소득·학생 여부만 넣으면, 받을 수 있는 지원금과 금액이 바로 나옵니다. 가입 없이, 이 화면에서 끝.</p>
+    <p class="stamp">기준 2026년 12월 11일 · 공식 공고·법령 확인 · 저장 없음</p>
+  </header>
+
+  <section class="card" aria-label="내 조건 입력">
+    <p class="cap">내 조건</p>
+
+    <div class="field first">
+      <div class="fhead"><label for="age">만 나이</label><span class="val" id="v-age">20세</span></div>
+      <input type="number" id="age" min="15" max="49" step="1" value="20" inputmode="numeric" aria-label="만 나이">
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label for="region">사는 곳</label></div>
+      <select id="region">
+        <option value="jongno">서울 종로구</option>
+        <option value="seoul">서울 그 외 자치구</option>
+        <option value="metro">인천·경기 (수도권)</option>
+        <option value="other">그 외 지역</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label>사는 집</label></div>
+      <div class="seg" id="housing" role="group" aria-label="주거 형태">
+        <button type="button" data-k="wolse" aria-pressed="true">월세 (독립)</button>
+        <button type="button" data-k="jeonse" aria-pressed="false">전세·자가</button>
+        <button type="button" data-k="parents" aria-pressed="false">부모님 집</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label for="status">지금 상태</label></div>
+      <select id="status">
+        <option value="jobseeker">졸업하고 구직 중 (미취업)</option>
+        <option value="student">대학생·휴학생</option>
+        <option value="worker">직장인 (재직 중)</option>
+        <option value="freelance">아르바이트·프리랜서</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label for="income">내 월 소득 (세전)</label><span class="val" id="v-income">0만원</span></div>
+      <input type="number" id="income" min="0" max="2000" step="10" value="0" inputmode="numeric" aria-label="내 월 소득 세전 만원">
+      <p class="fnote">용돈·부모님 지원은 빼고, 근로·사업소득만. 없으면 0.</p>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label for="pincome">부모 포함 가구 월 소득 (선택)</label><span class="val" id="v-pincome">모름</span></div>
+      <input type="number" id="pincome" min="0" max="5000" step="10" placeholder="모르면 비워두세요" inputmode="numeric" aria-label="부모 포함 가구 월 소득 만원">
+      <p class="fnote">청년월세는 부모 포함 원가구 소득(중위 100%)도 봅니다. 모르면 '확인 필요'로 표시합니다.</p>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label for="bracket">학자금 지원구간 (대학생만)</label></div>
+      <select id="bracket">
+        <option value="unknown">모름 / 해당 없음</option>
+        <option value="basic">기초·차상위</option>
+        <option value="ga">가구간 (1~3구간)</option>
+        <option value="na">나구간 (4~6구간)</option>
+        <option value="da">다구간 (7~8구간)</option>
+        <option value="ra">라구간 (9구간)</option>
+        <option value="ma">마구간 (10구간)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label>2026년에 어학·자격증 시험을 봤나요?</label></div>
+      <div class="seg" id="exam" role="group" aria-label="2026년 시험 응시 여부">
+        <button type="button" data-k="1" aria-pressed="false">봤다</button>
+        <button type="button" data-k="0" aria-pressed="true">안 봤다</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="fhead"><label>대중교통을 한 달 15회 이상 타나요?</label></div>
+      <div class="seg" id="transit" role="group" aria-label="대중교통 월 15회 이상">
+        <button type="button" data-k="1" aria-pressed="true">그렇다</button>
+        <button type="button" data-k="0" aria-pressed="false">아니다</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="btn-run">판별하기</button>
+      <button type="button" class="btn ghost" id="btn-reset">초기화</button>
+    </div>
+  </section>
+
+  <section class="summary" id="summary" aria-live="polite">
+    <p class="k">판별 결과</p>
+    <h2 id="sum-title">받을 수 있는 지원금 4개</h2>
+    <p id="sum-sub">최대 918만원 · 지금 신청 가능 2개</p>
+    <div class="nums">
+      <div>지금 신청<b id="sum-now">2개</b></div>
+      <div>2027년 창구<b id="sum-soon">2개</b></div>
+      <div>조건 확인<b id="sum-check">1개</b></div>
+    </div>
+  </section>
+
+  <h2 class="sec"><span class="n">MATCH</span>내가 받을 수 있는 것 <span class="rule"></span></h2>
+  <div id="results"></div>
+
+  <details class="miss" id="miss-box">
+    <summary>해당되지 않는 항목과 이유 보기</summary>
+    <ul id="miss-list"></ul>
+  </details>
+
+  <h2 class="sec"><span class="n">ALWAYS</span>조건 없이 지금 조회할 수 있는 숨은 돈 <span class="rule"></span></h2>
+  <div class="hidden-money">
+    <p>지원금과 별개로, 본인인증만 되면 5분 안에 확인되는 돈입니다. 2026년 12월 기준 공식 창구만 모았습니다.</p>
+    <ol>
+      <li><a href="https://www.cardpoint.or.kr" target="_blank" rel="noopener">카드포인트 통합조회</a> — 11개 카드사 포인트 1포인트부터 계좌 입금 (00:30~23:30)</li>
+      <li><a href="https://cont.insure.or.kr" target="_blank" rel="noopener">내보험찾아줌</a> — 숨은보험금 조회·청구, 24시간</li>
+      <li><a href="https://www.smartchoice.or.kr/smc/service/refund.do" target="_blank" rel="noopener">통신 미환급액</a> — 해지·번호이동 후 과오납금·보증금 (평일 9~20시)</li>
+      <li><a href="https://hometax.go.kr" target="_blank" rel="noopener">국세환급금 찾기</a> — 최근 5년, 로그인 없이 조회</li>
+      <li><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 미환급금</a> — 국세·지방세·건강보험·연금 과오납 통합 조회</li>
+    </ol>
+  </div>
+
+  <h2 class="sec"><span class="n">HOW</span>이 판별기가 쓰는 기준 <span class="rule"></span></h2>
+  <section class="card">
+    <p class="prose">지원금은 <b>나이·지역·소득·주거·학생 여부</b> 다섯 가지로 갈립니다. 아래 표가 이 판별기의 전부이고, 금액은 2026년 공고 기준입니다.</p>
+    <table class="spec">
+      <thead><tr><th>항목</th><th>기준</th><th>수치</th></tr></thead>
+      <tbody>
+        <tr><td>청년월세</td><td>만 19~34세 · 청년가구 중위 60%</td><td>월 20만원 × 24개월 (480만원)</td></tr>
+        <tr><td>K-패스·모두의카드</td><td>월 15회 이상 · 청년</td><td>30% 환급 (시차시간 60%)</td></tr>
+        <tr><td>국가장학금 Ⅰ유형</td><td>대학생 · 가~라구간</td><td>연 600 / 440 / 360 / 100만원</td></tr>
+        <tr><td>청년미래적금</td><td>만 19~34세 · 총급여 7,500만원 이하</td><td>3년 · 월 50만원 · 기여금 6~12%</td></tr>
+        <tr><td>종로구 응시료</td><td>만 19~39세 · 미취업 · 2026년 응시</td><td>최대 10만원</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq">
+    <h2 class="sec"><span class="n">FAQ</span>자주 묻는 3가지 <span class="rule"></span></h2>
+    <div class="qa">
+      <dl>
+        <dt>청년월세 지원은 얼마를 받나요?</dt>
+        <dd>월 최대 20만원씩 최대 24개월, 총 <b>480만원</b>입니다. 만 19~34세 독립거주 무주택 청년이 대상이고, 청년가구 소득이 기준 중위소득 60%(2026년 1인 가구 월 154만원) 이하여야 합니다. 2026년 접수는 3월 30일~5월 29일이었고 2027년 상반기에 다시 모집합니다.</dd>
+        <cite>국토교통부 「청년월세 지원사업」 안내 (2026-12-11 확인)</cite>
+      </dl>
+    </div>
+    <div class="qa">
+      <dl>
+        <dt>청년도약계좌는 지금 가입할 수 있나요?</dt>
+        <dd><b>신규가입은 2025년 12월 31일 종료</b>됐습니다. 후속 상품인 <b>청년미래적금</b>이 3년 만기·월 최대 50만원·정부기여금 6~12%(2027년 15~25% 상향 예정)로 운영되고, 3차 모집은 2027년 1분기 예정입니다. 기존 도약계좌는 만기까지 유지됩니다.</dd>
+        <cite>금융위원회 「청년미래적금」 보도자료 (2026.10.15) · 2026-12-11 확인</cite>
+      </dl>
+    </div>
+    <div class="qa">
+      <dl>
+        <dt>국가장학금은 소득구간별로 얼마인가요?</dt>
+        <dd>2026년 기준 기초·차상위는 등록금 전액, 1~3구간 연 <b>600만원</b>, 4~6구간 440만원, 7~8구간 360만원, 9구간 100만원입니다. 2027년 1학기부터 가~마 5구간으로 개편되고, 10구간은 미지원입니다.</dd>
+        <cite>한국장학재단 「2026년 학자금 지원구간 경곗값」·교육부 보도자료 (2026-12-11 확인)</cite>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ══════════ 광고 슬롯 (애드센스 승인 후 켭니다) ══════════ -->
+  <div class="ad-slot" id="ad-slot-1" data-ad-name="finder-bottom" hidden>
+    <ins class="adsbygoogle"
+         data-ad-client="ca-pub-0000000000000000"
+         data-ad-slot="0000000000"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <p class="ad-label">AD</p>
+  </div>
+
+  <!-- ══════════ 쿠팡파트너스 슬롯 (AF8292777 · 승인 후 켭니다) ══════════ -->
+  <section class="cp-slot" id="cp-slot-1" data-partners="AF8292777" data-ad-name="coupang-bottom" hidden aria-label="쿠팡파트너스 추천">
+    <p class="cp-kicker">Coupang Partners · AF8292777</p>
+    <p class="cp-title">청년 자취살림 같이 보기</p>
+    <ul>
+      <li><a href="https://link.coupang.com/a/REPLACE_ME" target="_blank" rel="nofollow sponsored noopener"><span>상품 링크 자리 (파트너스에서 발급)</span><span>보기 →</span></a></li>
+    </ul>
+    <p class="cp-disclosure">이 페이지는 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
+  <footer>
+    <p><b>근거</b> 국토교통부 청년월세 지원사업 안내(2026.3.18) · 서울시 청년월세 안내 · 금융위원회 청년미래적금 보도자료(2026.10.15) · 한국장학재단 2026년 학자금 지원구간(2026.7) · 국토교통부 대광위 모두의카드 안내(2026.9.28·11.25) · 서울시 기후동행패스 FAQ · 종로구 미취업청년 응시료 지원 공고(2026) · 서울청년 파트너스 모집 공지(2026.8.7). 확인일 2026-12-11.</p>
+    <p><b>주의</b> 판별 결과는 공고문 조건을 코드로 옮긴 참고값입니다. 최종 자격은 신청 기관의 심사로 정해지고, 예산 소진 시 조기 마감될 수 있습니다. 중복 수령이 안 되는 항목(청년월세 ↔ 서울시 청년월세 등)은 하나만 고르세요.</p>
+    <p>만든 곳 <a href="https://blog.naver.com/rhksdns10" target="_blank" rel="noopener">오늘의 픽노트</a> · 숫자와 기준으로만 정리합니다.</p>
+    <nav class="toolnav" aria-label="다른 도구">
+      <a href="https://a45312591-hash.github.io/picknote-tools/december-money-calc/">연말정산 카드 계산기</a>
+      <a href="https://a45312591-hash.github.io/picknote-tools/picknote-deadline-extension/">마감 체크 크롬 확장</a>
+      <a href="https://a45312591-hash.github.io/picknote-tools/">도구 모음</a>
+      <a href="https://blog.naver.com/rhksdns10" target="_blank" rel="noopener">오늘의 픽노트 블로그</a>
+    </nav>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*==LOGIC_START==*/
+/* ═══════════════════════════════════════════════════════════
+   2026 청년 지원금 판별 로직 (의존성 0 · 순수 함수)
+   - 금액 단위: 원. 소득 입력 단위: 만원(월).
+   - 모든 수치의 확인일: 2026-12-11
+   ═══════════════════════════════════════════════════════════ */
+var F = {
+  median1: 2564238,      // 2026년 1인 가구 기준 중위소득 (월)
+  median4: 6494738,      // 2026년 4인 가구 기준 중위소득 (월)
+  confirm: '2026-12-11'
+};
+
+var LINKS = {
+  jongno: 'https://www.jongno.go.kr',
+  bokjiro: 'https://www.bokjiro.go.kr',
+  myhome: 'https://www.myhome.go.kr',
+  seoulRent: 'https://housing.seoul.go.kr',
+  kpass: 'https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-climatepass',
+  kosaf: 'https://www.kosaf.go.kr',
+  future: 'https://fill4young.kinfa.or.kr/yfs/main',
+  seoulYouth: 'https://youth.seoul.go.kr',
+  account: 'https://account.welfare.seoul.go.kr',
+  work: 'https://www.work24.go.kr',
+  culture: 'https://www.youthculturepass.or.kr'
+};
+
+function wonText(n){
+  n = Math.round(+n || 0);
+  if (n <= 0) return '0원';
+  if (n >= 100000000) return (Math.round(n / 10000000) / 10).toLocaleString('ko-KR') + '억원';
+  if (n >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+  return n.toLocaleString('ko-KR') + '원';
+}
+
+/* 조건 판정 헬퍼 */
+function ageIn(age, lo, hi){ return age >= lo && age <= hi; }
+function isSeoul(ctx){ return ctx.region === 'seoul' || ctx.region === 'jongno'; }
+function employed(ctx){ return ctx.status === 'worker' || ctx.status === 'freelance'; }
+function student(ctx){ return ctx.status === 'student'; }
+function monthlyIncome(ctx){ return Math.max(0, (+ctx.income || 0)) * 10000; }
+function parentIncome(ctx){ return (ctx.pincome == null || ctx.pincome === '') ? null : Math.max(0, +ctx.pincome) * 10000; }
+
+/* 각 제도의 판정. 반환: {tier:'now'|'soon'|'check'|'no', ...} */
+function judge(ctx){
+  var out = [];
+  var inc = monthlyIncome(ctx);
+  var pinc = parentIncome(ctx);
+  var r;
+
+  /* 1. 국토부 청년월세 ─────────────────────────── */
+  r = { id:'rent', cat:'주거', name:'청년월세 지원 (국토교통부)', amount:4800000,
+        link:LINKS.bokjiro, linkText:'복지로 · 마이홈 안내' };
+  if (!ageIn(ctx.age, 19, 34)) { out.push(no(r, '만 19~34세만 신청할 수 있습니다(현재 ' + ctx.age + '세).')); }
+  else if (ctx.housing !== 'wolse') { out.push(no(r, '월세로 독립 거주하는 무주택자만 대상입니다.')); }
+  else if (inc > F.median1 * 0.6) { out.push(no(r, '청년가구 소득이 기준 중위소득 60%(월 ' + wonText(F.median1 * 0.6) + ')를 넘습니다.')); }
+  else if (pinc === null) { out.push(mk(r, 'check', '월 최대 20만원 × 24개월', '내 소득은 기준 안이지만, 부모 포함 원가구 소득(중위 100% = 월 ' + wonText(F.median4) + ')을 확인해야 합니다.', '부모님께 가구 소득 확인 후 신청')); }
+  else if (pinc > F.median4) { out.push(no(r, '부모 포함 원가구 소득이 기준 중위소득 100%(월 ' + wonText(F.median4) + ')를 넘습니다.')); }
+  else { out.push(mk(r, 'soon', '월 최대 20만원 × 24개월 (480만원)', '만 ' + ctx.age + '세·월세 거주·청년가구 ' + wonText(inc) + '·원가구 ' + wonText(pinc) + '로 모든 조건이 맞습니다.', '2027년 상반기 모집 공고 확인 (2026년 접수 3.30~5.29 마감)')); }
+
+  /* 2. 서울시 청년월세 ─────────────────────────── */
+  r = { id:'seoulrent', cat:'주거', name:'서울시 청년월세지원', amount:2400000,
+        link:LINKS.seoulRent, linkText:'서울주거포털' };
+  if (!isSeoul(ctx)) { out.push(no(r, '서울시 거주자만 신청할 수 있습니다.')); }
+  else if (!ageIn(ctx.age, 19, 39)) { out.push(no(r, '만 19~39세만 신청할 수 있습니다.')); }
+  else if (ctx.housing !== 'wolse') { out.push(no(r, '서울에 월세로 거주하는 무주택자만 대상입니다.')); }
+  else { out.push(mk(r, 'soon', '월 최대 20만원 × 12개월 (240만원)', '서울 거주·만 ' + ctx.age + '세·월세 조건이 맞습니다. 국토부 청년월세와는 중복 수령이 안 됩니다.', '2027년 5월경 모집 (2026년 5.6~5.19 마감)')); }
+
+  /* 3. K-패스 · 모두의카드 ─────────────────────── */
+  r = { id:'kpass', cat:'교통', name:'K-패스 · 모두의카드 환급', amount:360000,
+        link:LINKS.kpass, linkText:'기후동행패스 FAQ' };
+  var kAgeLimit = isSeoul(ctx) ? 39 : 34;
+  if (!ageIn(ctx.age, 19, kAgeLimit)) { out.push(no(r, '만 19~' + kAgeLimit + '세까지 환급 대상입니다(서울은 39세까지).')); }
+  else if (!ctx.transit) { out.push(no(r, '월 15회 이상 대중교통을 이용해야 환급됩니다.')); }
+  else { out.push(mk(r, 'now', '이용액의 30% (시차시간 60%)', '만 ' + ctx.age + '세·월 15회 이상 이용으로 청년 환급률 30%가 적용됩니다.', '카드 등록 + MY 화면에서 청년 유형 확인 (12월 31일 이용분까지 시차 +30%p)')); }
+
+  /* 4. 종로구 응시료 ───────────────────────────── */
+  r = { id:'jongnoexam', cat:'지역', name:'종로구 미취업청년 자격시험 응시료', amount:100000,
+        link:LINKS.jongno, linkText:'종로구청 공고' };
+  if (ctx.region !== 'jongno') { out.push(no(r, '종로구 주민등록자만 신청할 수 있습니다.')); }
+  else if (!ageIn(ctx.age, 19, 39)) { out.push(no(r, '만 19~39세만 신청할 수 있습니다.')); }
+  else if (employed(ctx)) { out.push(no(r, '건강보험 직장가입자·사업자는 제외됩니다.')); }
+  else if (ctx.exam !== true) { out.push(no(r, '2026년에 응시한 어학·한국사·국가자격 시험이 있어야 합니다.')); }
+  else { out.push(mk(r, 'now', '최대 10만원 (연 1회)', '종로구 거주·만 ' + ctx.age + '세·미취업·2026년 응시 이력이 모두 맞습니다.', '12월 31일까지 신청서·응시 영수증 제출 (예산 소진 시 조기 마감)')); }
+
+  /* 5. 국가장학금 ─────────────────────────────── */
+  r = { id:'scholar', cat:'교육', name:'국가장학금 Ⅰ유형', amount:0,
+        link:LINKS.kosaf, linkText:'한국장학재단' };
+  var amtBy = { basic: 0, ga: 6000000, na: 4400000, da: 3600000, ra: 1000000, ma: 0 };
+  if (!student(ctx)) { out.push(no(r, '대학 재학생(신입·편입·복학 포함)만 신청할 수 있습니다.')); }
+  else if (ctx.bracket === 'ma') { out.push(no(r, '10구간(마구간)은 지원 대상이 아닙니다.')); }
+  else if (ctx.bracket === 'unknown') { out.push(mk(r, 'check', '연 100만~600만원', '소득구간을 모르면 금액을 정할 수 없습니다. 2027-1학기 1차는 2027년 1월 7일 18시 마감입니다.', '한국장학재단에서 소득구간 확인 후 신청')); }
+  else if (ctx.bracket === 'basic') { r.amount = 3000000; out.push(mk(r, 'soon', '등록금 전액', '기초·차상위 가구로 확인되면 등록금 전액이 지원됩니다.', '2027-1학기 1차 신청 2027.1.7 18시까지 (+가구원 동의 1.14)')); }
+  else { r.amount = amtBy[ctx.bracket] || 0; out.push(mk(r, 'soon', '연 ' + wonText(r.amount), '재학생·' + bracketName(ctx.bracket) + ' 조건이 맞습니다.', '2027-1학기 1차 신청 2027.1.7 18시까지 (+가구원 동의 1.14)')); }
+
+  /* 6. 청년미래적금 ───────────────────────────── */
+  r = { id:'future', cat:'자산', name:'청년미래적금', amount:1080000,
+        link:LINKS.future, linkText:'서민금융진흥원 청년미래적금' };
+  if (!ageIn(ctx.age, 19, 34)) { out.push(no(r, '만 19~34세(병역 이행자는 최대 6년 차감)만 가입할 수 있습니다.')); }
+  else if (inc * 12 > 75000000) { out.push(no(r, '총급여 7,500만원(월 625만원)을 넘으면 가입할 수 없습니다.')); }
+  else { out.push(mk(r, 'soon', '3년 원금 1,800만원 + 기여금 216만원', '만 ' + ctx.age + '세·소득 요건이 맞습니다. 2027년부터 우대형 기여금이 15%(비수도권 중소기업 25%)로 오릅니다.', '3차 모집 2027년 1분기 (은행 앱에서 비대면 신청)')); }
+
+  /* 7. 청년도약계좌 (안내) ───────────────────── */
+  r = { id:'leap', cat:'자산', name:'청년도약계좌', amount:0,
+        link:LINKS.future, linkText:'청년미래적금 안내' };
+  out.push(no(r, '신규가입이 2025년 12월 31일 종료되었습니다. 대신 청년미래적금을 확인하세요.'));
+
+  /* 8. 서울시 청년수당 ───────────────────────── */
+  r = { id:'allowance', cat:'지원금', name:'서울시 청년수당', amount:3000000,
+        link:LINKS.seoulYouth, linkText:'청년몽땅정보통' };
+  if (!isSeoul(ctx)) { out.push(no(r, '서울시 거주자만 신청할 수 있습니다.')); }
+  else if (!ageIn(ctx.age, 19, 34)) { out.push(no(r, '만 19~34세만 신청할 수 있습니다.')); }
+  else if (student(ctx)) { out.push(no(r, '재학·휴학생은 제외됩니다(최종학력 졸업자만).')); }
+  else if (ctx.status === 'worker') { out.push(no(r, '미취업·단기근로자만 대상입니다(주 30시간 이상 재직 제외).')); }
+  else { out.push(mk(r, 'soon', '월 50만원 × 6개월 (300만원)', '서울 거주·만 ' + ctx.age + '세·졸업 후 미취업 조건이 맞습니다. 청년월세·희망두배와는 동시 참여가 안 됩니다.', '2027년 3월 초 모집 예상 (2026년 1차 3.6~13)')); }
+
+  /* 9. 희망두배 청년통장 ─────────────────────── */
+  r = { id:'hope', cat:'자산', name:'희망두배 청년통장', amount:10800000,
+        link:LINKS.account, linkText:'서울시 자산형성' };
+  if (!isSeoul(ctx)) { out.push(no(r, '서울시 거주자만 신청할 수 있습니다.')); }
+  else if (!ageIn(ctx.age, 18, 34)) { out.push(no(r, '만 18~34세만 신청할 수 있습니다.')); }
+  else if (!employed(ctx)) { out.push(no(r, '최근 1년 3개월 이상 근로 이력이 있어야 합니다.')); }
+  else if (inc > 2550000) { out.push(no(r, '세전 월 255만원을 넘으면 신청할 수 없습니다.')); }
+  else { out.push(mk(r, 'soon', '3년 1,080만원 (본인 15 + 매칭 15)', '서울 거주·만 ' + ctx.age + '세·근로소득 ' + wonText(inc) + ' 조건이 맞습니다.', '2027년 6월경 모집 (2026년 6.8~19)')); }
+
+  /* 10. 청년내일저축계좌 ─────────────────────── */
+  r = { id:'naeil', cat:'자산', name:'청년내일저축계좌', amount:14400000,
+        link:LINKS.bokjiro, linkText:'복지로' };
+  if (!ageIn(ctx.age, 15, 39)) { out.push(no(r, '만 15~39세만 가입할 수 있습니다.')); }
+  else if (inc < 100000 || !employed(ctx)) { out.push(no(r, '월 10만원 이상 근로·사업소득이 있어야 합니다.')); }
+  else if (inc > F.median1 * 0.5) { out.push(no(r, '가구 소득이 기준 중위소득 50%(월 ' + wonText(F.median1 * 0.5) + ')를 넘습니다.')); }
+  else { out.push(mk(r, 'soon', '3년 1,440만원 (본인 10 + 정부 30)', '만 ' + ctx.age + '세·근로소득 ' + wonText(inc) + '로 대상 범위에 들어갑니다(가구 소득 확인 필요).', '2027년 5월경 모집 (2026년 5.4~20)')); }
+
+  /* 11. 국민취업지원제도 ─────────────────────── */
+  r = { id:'kukchwi', cat:'지원금', name:'국민취업지원제도 (구직촉진수당)', amount:3600000,
+        link:LINKS.work, linkText:'고용24' };
+  if (!ageIn(ctx.age, 15, 34)) { out.push(no(r, '청년 특례는 만 15~34세까지입니다.')); }
+  else if (student(ctx)) { out.push(no(r, '재학생은 참여할 수 없습니다(졸업 후 신청).')); }
+  else if (ctx.status === 'worker') { out.push(no(r, '재직 중이면 신청할 수 없습니다.')); }
+  else { out.push(mk(r, 'now', '월 60만원 × 6개월 (+취업성공수당 최대 150만원)', '만 ' + ctx.age + '세·미취업 조건이 맞습니다. 청년수당과는 중복이 안 됩니다.', '고용24에서 상시 신청 (예산 소진 시 마감)')); }
+
+  /* 12. 청년문화예술패스 ─────────────────────── */
+  r = { id:'culture', cat:'문화', name:'청년문화예술패스', amount:150000,
+        link:LINKS.culture, linkText:'청년문화예술패스' };
+  if (!ageIn(ctx.age, 19, 20)) { out.push(no(r, '2026년 발급 대상은 19~20세(2006·2007년생)였습니다. 2027년부터 19~34세 확대 추진 중입니다.')); }
+  else { out.push(mk(r, 'check', '15만원', '2026년 신규 발급은 11월 30일 마감됐습니다. 이미 받았다면 12월 31일까지 다 써야 합니다.', '잔액 확인 후 12월 31일까지 사용 · 2027년 확대 공지 확인')); }
+
+  /* 13. 서울청년 파트너스 · 체험단 ───────────── */
+  r = { id:'partners', cat:'활동', name:'서울청년 파트너스 · 체험단', amount:0,
+        link:LINKS.seoulYouth, linkText:'청년몽땅정보통 공지' };
+  if (!isSeoul(ctx)) { out.push(no(r, '서울 거주·생활권 청년만 지원할 수 있습니다.')); }
+  else if (!ageIn(ctx.age, 19, 39)) { out.push(no(r, '만 19~39세만 지원할 수 있습니다.')); }
+  else { out.push(mk(r, 'soon', '활동비 + 활동증명서', '서울 청년이면 반기 모집마다 지원할 수 있습니다(모니터링단은 활동비 월 최대 30만원).', '청년몽땅정보통 공지 확인 (모집은 반기별·수시)')); }
+
+  return out;
+}
+
+function mk(r, tier, amountText, why, next){
+  var o = {};
+  for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) o[k] = r[k];
+  o.tier = tier; o.amountText = amountText; o.why = why; o.next = next;
+  return o;
+}
+function no(r, reason){
+  var o = mk(r, 'no', '', reason, '');
+  o.amount = 0;
+  return o;
+}
+function bracketName(b){
+  return { basic:'기초·차상위', ga:'가구간(1~3)', na:'나구간(4~6)', da:'다구간(7~8)', ra:'라구간(9)', ma:'마구간(10)' }[b] || '구간 미확인';
+}
+
+/* 결과 정리: 정렬 + 합계 */
+function summarize(items){
+  var order = { now: 0, soon: 1, check: 2, no: 3 };
+  var sorted = items.slice().sort(function(a, b){
+    if (order[a.tier] !== order[b.tier]) return order[a.tier] - order[b.tier];
+    return (b.amount || 0) - (a.amount || 0);
+  });
+  var hit = sorted.filter(function(x){ return x.tier !== 'no'; });
+  var total = hit.reduce(function(s, x){ return s + (x.tier === 'check' ? 0 : (x.amount || 0)); }, 0);
+  return {
+    items: sorted,
+    hit: hit,
+    miss: sorted.filter(function(x){ return x.tier === 'no'; }),
+    count: hit.length,
+    now: hit.filter(function(x){ return x.tier === 'now'; }).length,
+    soon: hit.filter(function(x){ return x.tier === 'soon'; }).length,
+    check: hit.filter(function(x){ return x.tier === 'check'; }).length,
+    total: total
+  };
+}
+
+function evaluate(ctx){
+  return summarize(judge(ctx));
+}
+/*==LOGIC_END==*/
+
+/* ═══════════ 화면 연결 ═══════════ */
+var state = { housing:'wolse', exam:false, transit:true };
+
+function currentCtx(){
+  var p = document.getElementById('pincome').value;
+  return {
+    age: parseInt(document.getElementById('age').value, 10) || 0,
+    region: document.getElementById('region').value,
+    housing: state.housing,
+    status: document.getElementById('status').value,
+    income: parseFloat(document.getElementById('income').value) || 0,
+    pincome: (p === '' ? null : parseFloat(p)),
+    bracket: document.getElementById('bracket').value,
+    exam: state.exam,
+    transit: state.transit
+  };
+}
+
+function badge(tier){
+  return tier === 'now' ? '<span class="badge now">지금 신청</span>'
+       : tier === 'soon' ? '<span class="badge soon">2027년 창구</span>'
+       : '<span class="badge check">조건 확인</span>';
+}
+
+function render(){
+  var ctx = currentCtx();
+  var res = evaluate(ctx);
+
+  document.getElementById('sum-title').textContent = res.count > 0
+    ? '받을 수 있는 지원금 ' + res.count + '개'
+    : '조건에 맞는 지원금이 없습니다';
+  document.getElementById('sum-sub').textContent = res.total > 0
+    ? '확정 금액 합계 ' + wonText(res.total) + ' · 지금 신청 가능 ' + res.now + '개 (중복 수령 제한 있음)'
+    : '아래 숨은 돈과 2027년 창구를 확인하세요';
+  document.getElementById('sum-now').textContent = res.now + '개';
+  document.getElementById('sum-soon').textContent = res.soon + '개';
+  document.getElementById('sum-check').textContent = res.check + '개';
+
+  var box = document.getElementById('results');
+  box.innerHTML = res.hit.map(function(it){
+    return '<article class="res res--' + it.tier + '">'
+      + '<div class="res-top"><span class="res-cat">' + it.cat + '</span>' + badge(it.tier) + '</div>'
+      + '<h3>' + it.name + '</h3>'
+      + (it.amountText ? '<p class="amt">' + it.amountText + '</p>' : '')
+      + '<p class="why">' + it.why + '</p>'
+      + (it.next ? '<p class="next"><b>다음 할 일</b> ' + it.next + '</p>' : '')
+      + '<a class="go" href="' + it.link + '" target="_blank" rel="noopener">' + it.linkText + ' →</a>'
+      + '</article>';
+  }).join('');
+
+  document.getElementById('miss-list').innerHTML = res.miss.map(function(it){
+    return '<li><b>' + it.name + '</b> — ' + it.why + '</li>';
+  }).join('');
+
+  try { window.__lastResult = res; } catch (e) {}
+}
+
+function bindSeg(id, key, cast){
+  var seg = document.getElementById(id);
+  seg.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var v = btn.getAttribute('data-k');
+    state[key] = cast ? cast(v) : v;
+    var btns = seg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', btns[i] === btn ? 'true' : 'false');
+    }
+    render();
+  });
+}
+
+(function bind(){
+  document.getElementById('btn-run').addEventListener('click', function(){
+    render();
+    document.getElementById('summary').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    document.getElementById('age').value = 20;
+    document.getElementById('region').value = 'jongno';
+    document.getElementById('status').value = 'jobseeker';
+    document.getElementById('income').value = 0;
+    document.getElementById('pincome').value = '';
+    document.getElementById('bracket').value = 'unknown';
+    state = { housing:'wolse', exam:false, transit:true };
+    ['housing','exam','transit'].forEach(function(id){
+      var btns = document.getElementById(id).querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++){
+        var def = id === 'housing' ? 'wolse' : (id === 'exam' ? '0' : '1');
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-k') === def ? 'true' : 'false');
+      }
+    });
+    syncLabels(); render();
+    toast('조건을 처음 상태로 되돌렸어요');
+  });
+
+  ['age','income','pincome'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ syncLabels(); render(); });
+  });
+  ['region','status','bracket'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', render);
+  });
+
+  bindSeg('housing','housing');
+  bindSeg('exam','exam', function(v){ return v === '1'; });
+  bindSeg('transit','transit', function(v){ return v === '1'; });
+})();
+
+function syncLabels(){
+  var age = parseInt(document.getElementById('age').value, 10) || 0;
+  var inc = parseFloat(document.getElementById('income').value) || 0;
+  var p = document.getElementById('pincome').value;
+  document.getElementById('v-age').textContent = age + '세';
+  document.getElementById('v-income').textContent = inc.toLocaleString('ko-KR') + '만원';
+  document.getElementById('v-pincome').textContent = (p === '' ? '모름' : (parseFloat(p) || 0).toLocaleString('ko-KR') + '만원');
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+
+/* 수익화 스위치 (승인 전 false — 켜면 광고/제휴 슬롯이 표시됩니다) */
+var PICKNOTE_MONETIZE = { adsense:false, coupang:false, adsenseClient:'ca-pub-0000000000000000' };
+(function monetize(){
+  if (PICKNOTE_MONETIZE.coupang) {
+    var cp = document.getElementById('cp-slot-1'); if (cp) cp.hidden = false;
+  }
+  if (PICKNOTE_MONETIZE.adsense) {
+    var slot = document.getElementById('ad-slot-1'); if (slot) slot.hidden = false;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(PICKNOTE_MONETIZE.adsenseClient);
+    s.crossOrigin = 'anonymous';
+    s.onload = function(){ try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} };
+    document.head.appendChild(s);
+  }
+})();
+
+syncLabels();
+render();
+</script>
+</body>
+</html>

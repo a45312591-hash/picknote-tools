@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 광고 크롤러 허용 (애드센스 승인·게재에 필요)
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://a45312591-hash.github.io/picknote-tools/sitemap.xml
